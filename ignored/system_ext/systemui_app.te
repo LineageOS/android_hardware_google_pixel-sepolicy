@@ -4,11 +4,13 @@ app_domain(systemui_app)
 
 get_prop(systemui_app, bluetooth_finder_prop)
 get_prop(systemui_app, bluetooth_lea_prop)
+get_prop(systemui_app, google_biometrics_face_prop)
 get_prop(systemui_app, keyguard_config_prop)
 get_prop(systemui_app, qemu_hw_prop)
 get_prop(systemui_app, radio_cdma_ecm_prop)
 
 hal_client_domain(systemui_app, hal_face)
+hal_client_domain(systemui_app, hal_power)
 
 r_dir_file(systemui_app, sysfs_gpu)
 
@@ -21,8 +23,10 @@ allow systemui_app adb_service:service_manager find;
 allow systemui_app app_api_service:service_manager find;
 allow systemui_app audioserver_service:service_manager find;
 allow systemui_app cameraserver_service:service_manager find;
+allow systemui_app clock_manager_service:service_manager find;
 allow systemui_app color_display_service:service_manager find;
 allow systemui_app hal_face_ext_service:service_manager find;
+allow systemui_app hal_face_service:service_manager find;
 allow systemui_app mediaextractor_service:service_manager find;
 allow systemui_app mediametrics_service:service_manager find;
 allow systemui_app mediaserver_service:service_manager find;
